@@ -1,0 +1,13 @@
+[Unit]
+Description=Home Lab Dashboard
+After=network.target
+
+[Service]
+User=rbbrooks
+WorkingDirectory=/home/rbbrooks/homelab-dashboard
+ExecStart=/home/rbbrooks/homelab-dashboard/venv/bin/gunicorn --bind 0.0.0.0:5000 main:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
